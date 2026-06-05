@@ -16,8 +16,10 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   --code-bg: #f3f4f6;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text',
+    'Segoe UI', ui-sans-serif, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display',
+    'Segoe UI', ui-sans-serif, Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -47,8 +49,14 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -126,9 +134,9 @@ pre code {
 }
 
 .brand {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.05rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .brand-dot {
@@ -161,13 +169,23 @@ pre code {
 h1,
 h2,
 h3 {
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 2.25rem;
   margin: 0 0 0.5rem;
+}
+
+.hero-headline {
+  font-size: 2.75rem;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+  font-weight: 600;
 }
 
 .stat-num {
@@ -212,6 +230,7 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .difficulty.easy {
   color: var(--easy);
@@ -241,6 +260,7 @@ h1 {
   color: var(--fg);
   font-weight: 600;
   font-size: 1.05rem;
+  letter-spacing: -0.01em;
   margin-bottom: 0.4rem;
 }
 .q-card-meta {
@@ -395,6 +415,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .quiz-pips {
