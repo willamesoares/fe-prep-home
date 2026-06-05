@@ -29,9 +29,18 @@ const usedTags = Array.from(new Set(questions.flatMap((q) => q.tags))).sort((a, 
   <section style="padding: 2rem 0 1rem">
     <h1>Frontend interview prep</h1>
     <p style="color: var(--fg-muted); margin: 0">
-      {questions.length} questions across {usedTags.length} categories. Free, open source, no account needed.
-      Try the <a href="/quiz">quiz mode</a>.
+      <span class="stat-num">{questions.length}</span> questions across
+      <span class="stat-num">{usedTags.length}</span> categories. Free, open source, no account needed.
+      Try the <a href="/quiz">quiz mode</a> or
+      <a id="quick-quiz" href="/quiz/run/?count=10">jump into a random 10-question quiz</a>.
     </p>
   </section>
   <QuestionBrowser client:idle questions={questions} allTags={usedTags} />
+  <script is:inline>
+    document.getElementById('quick-quiz')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const seed = Math.random().toString(36).slice(2, 10);
+      window.location.href = `/quiz/run/?seed=${seed}&count=10`;
+    });
+  </script>
 </Base>

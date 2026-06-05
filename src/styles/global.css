@@ -150,6 +150,14 @@ pre code {
   text-align: center;
 }
 
+.site-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
 h1,
 h2,
 h3 {
@@ -160,6 +168,14 @@ h3 {
 h1 {
   font-size: 1.75rem;
   margin: 0 0 0.5rem;
+}
+
+.stat-num {
+  font-size: 1.35em;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 .tag-chip {

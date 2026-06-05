@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'preact/hooks';
+import { DIFFICULTIES, type Difficulty } from '@/lib/constants';
 
 export interface QuestionMeta {
   slug: string;
   title: string;
   tags: string[];
-  difficulty: 'easy' | 'medium' | 'hard';
+  difficulty: Difficulty;
 }
 
 interface Props {
@@ -14,22 +15,31 @@ interface Props {
 
 export default function QuestionBrowser({ questions, allTags }: Props) {
   const [active, setActive] = useState<Set<string>>(new Set());
+  const [activeDiff, setActiveDiff] = useState<Set<Difficulty>>(new Set());
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return questions.filter((it) => {
       if (active.size > 0 && !it.tags.some((t) => active.has(t))) return false;
+      if (activeDiff.size > 0 && !activeDiff.has(it.difficulty)) return false;
       if (q && !it.title.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [questions, active, query]);
+  }, [questions, active, activeDiff, query]);
 
   function toggleTag(tag: string) {
     const next = new Set(active);
     if (next.has(tag)) next.delete(tag);
     else next.add(tag);
     setActive(next);
+  }
+
+  function toggleDifficulty(d: Difficulty) {
+    const next = new Set(activeDiff);
+    if (next.has(d)) next.delete(d);
+    else next.add(d);
+    setActiveDiff(next);
   }
 
   return (
@@ -58,6 +68,26 @@ export default function QuestionBrowser({ questions, allTags }: Props) {
         ))}
         {active.size > 0 && (
           <button type="button" class="tag-chip" data-clickable onClick={() => setActive(new Set())}>
+            clear
+          </button>
+        )}
+      </div>
+      <div class="filters" role="group" aria-label="Filter by difficulty">
+        <span class="filters-label">Difficulty:</span>
+        {DIFFICULTIES.map((d) => (
+          <button
+            key={d}
+            type="button"
+            class={`tag-chip ${activeDiff.has(d) ? 'active' : ''}`}
+            data-clickable
+            onClick={() => toggleDifficulty(d)}
+            aria-pressed={activeDiff.has(d)}
+          >
+            <span class={`difficulty ${d}`} aria-hidden="true">●</span> {d}
+          </button>
+        ))}
+        {activeDiff.size > 0 && (
+          <button type="button" class="tag-chip" data-clickable onClick={() => setActiveDiff(new Set())}>
             clear
           </button>
         )}
