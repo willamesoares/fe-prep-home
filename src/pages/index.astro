@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import QuestionBrowser, { type QuestionMeta } from '@/components/QuestionBrowser';
-import { TAGS } from '@/lib/constants';
+import { TAGS, reviewStatus } from '@/lib/constants';
 
 const entries = await getCollection('questions');
 
@@ -12,8 +12,11 @@ const questions: QuestionMeta[] = entries
     title: e.data.title,
     tags: e.data.tags as string[],
     difficulty: e.data.difficulty,
+    review: reviewStatus(e.data.reviewedBy),
   }))
   .sort((a, b) => a.title.localeCompare(b.title));
+
+const reviewedCount = questions.filter((q) => q.review === 'reviewed').length;
 
 const usedTags = Array.from(new Set(questions.flatMap((q) => q.tags))).sort((a, b) => {
   const ai = TAGS.indexOf(a as any);
@@ -33,6 +36,10 @@ const usedTags = Array.from(new Set(questions.flatMap((q) => q.tags))).sort((a, 
       <span class="stat-num">{usedTags.length}</span> categories. Free, open source, no account needed.
       Try the <a href="/quiz">quiz mode</a> or
       <a id="quick-quiz" href="/quiz/run/?count=10">jump into a random 10-question quiz</a>.
+    </p>
+    <p style="color: var(--fg-muted); margin: 0.75rem 0 0; font-size: 0.95rem">
+      Questions are drafted with AI, then reviewed by people. {reviewedCount} of {questions.length} reviewed
+      so far.
     </p>
   </section>
   <QuestionBrowser client:idle questions={questions} allTags={usedTags} />

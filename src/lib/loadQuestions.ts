@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { reviewStatus, type ReviewStatus } from './constants';
 import { renderMarkdown } from './renderMarkdown';
 
 const ANSWER_HEADING = /^#\s+Answer\s*$/m;
@@ -9,6 +10,7 @@ export interface QuizQuestion {
   title: string;
   tags: string[];
   difficulty: 'easy' | 'medium' | 'hard';
+  review: ReviewStatus;
   questionHtml: string;
   answerHtml: string;
 }
@@ -39,6 +41,7 @@ export async function loadAllQuizQuestions(): Promise<QuizQuestion[]> {
       title: entry.data.title,
       tags: entry.data.tags as string[],
       difficulty: entry.data.difficulty,
+      review: reviewStatus(entry.data.reviewedBy),
       questionHtml,
       answerHtml,
     });

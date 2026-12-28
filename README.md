@@ -30,6 +30,23 @@ syntax-highlighted at build time.
 npm run lint:content   # runs the same checks CI does
 ```
 
+## Reviewing questions
+
+Questions are drafted with AI, and each one shows as **unreviewed** until a person has checked it.
+To review one:
+
+1. Read the question and answer. Check the claims, run the code samples, and fix anything wrong.
+2. Add your GitHub handle to the frontmatter, on one line:
+
+   ```yaml
+   reviewedBy: ["your-handle"]
+   ```
+
+3. Open a PR. The question shows as **reviewed** once it's merged.
+
+If a question already has reviewers, add yourself to the list. If an edit changes what a reviewed
+answer claims, remove `reviewedBy` so the question goes back to unreviewed.
+
 ## Deploy (S3)
 
 Push to `main` triggers `.github/workflows/deploy.yml`, which builds and `aws s3 sync`s the output.

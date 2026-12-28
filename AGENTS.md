@@ -71,6 +71,7 @@ There is no test suite yet.
    tags: [react, performance]        # lowercase, hyphens; min 1, max 30 chars each
    difficulty: easy | medium | hard
    author: "github-handle"           # optional
+   reviewedBy: ["github-handle"]     # only after a human review; see below
    ---
    ```
 3. Body must contain `# Question` and `# Answer` H1 headings. The splitter in
@@ -78,6 +79,17 @@ There is no test suite yet.
 4. Run `npm run lint:content`.
 
 Allowed tags and difficulty values are defined in `src/lib/constants.ts`.
+
+## Review status
+
+A question is **reviewed** when `reviewedBy` lists at least one GitHub handle,
+and **unreviewed** otherwise. The status is derived (`reviewStatus` in
+`src/lib/constants.ts`), never stored separately.
+
+- AI assistants must never add a handle to `reviewedBy` on their own. It records
+  that a named person checked the answer.
+- If you change what a reviewed answer claims, remove `reviewedBy`. Typo and
+  formatting fixes can keep it.
 
 ## Conventions
 

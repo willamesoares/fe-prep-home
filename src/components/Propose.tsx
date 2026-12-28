@@ -59,6 +59,8 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
   const [editPath, setEditPath] = useState<string | null>(null);
   const [editLoading, setEditLoading] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
+  const [author, setAuthor] = useState<string | null>(null);
+  const [reviewedBy, setReviewedBy] = useState<string[]>([]);
   const [primaryTagLocked, setPrimaryTagLocked] = useState<string | null>(null);
 
   const editorParent = useRef<HTMLDivElement>(null);
@@ -90,6 +92,8 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
           setPrimaryTagLocked(data.tags[0]);
         }
         if (data.difficulty) setDifficulty(data.difficulty);
+        if (data.author) setAuthor(data.author);
+        if (data.reviewedBy) setReviewedBy(data.reviewedBy);
         setEditPath(path);
         setInitialBody(fmBody.replace(/^\s+/, '').replace(/\s+$/, '') + '\n');
       })
@@ -215,6 +219,10 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
         `title: ${JSON.stringify(title.trim())}`,
         `tags: [${Array.from(selectedTags).join(', ')}]`,
         `difficulty: ${difficulty}`,
+        ...(author ? [`author: ${JSON.stringify(author)}`] : []),
+        ...(reviewedBy.length > 0
+          ? [`reviewedBy: [${reviewedBy.map((h) => JSON.stringify(h)).join(', ')}]`]
+          : []),
         '---',
         '',
       ].join('\n');
@@ -227,6 +235,11 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
         `**Title:** ${title}`,
         `**Tags:** ${Array.from(selectedTags).join(', ')}`,
         `**Difficulty:** ${difficulty}`,
+        ...(reviewedBy.length > 0
+          ? [
+              `**Reviewed by:** ${reviewedBy.join(', ')} (remove from \`reviewedBy\` if this edit changes what the answer claims)`,
+            ]
+          : []),
       ].join('\n');
       const out = editSlug
         ? await updateQuestion({

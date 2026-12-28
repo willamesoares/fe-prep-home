@@ -11,6 +11,11 @@
   --easy: #16a34a;
   --medium: #d97706;
   --hard: #dc2626;
+  --reviewed-solid: #15803d;
+  --reviewed-bg: #f0fdf4;
+  --unreviewed-fg: #9a3412;
+  --unreviewed-bg: #fff7ed;
+  --unreviewed-border: #fdba74;
   --radius: 8px;
   --radius-sm: 4px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -34,6 +39,10 @@
     --border-strong: #3a3d44;
     --accent: #60a5fa;
     --accent-bg: #1e3a8a40;
+    --reviewed-bg: #0d2818;
+    --unreviewed-fg: #fed7aa;
+    --unreviewed-bg: #422006;
+    --unreviewed-border: #92400e;
     --code-bg: #1c1f25;
   }
 }
@@ -242,6 +251,60 @@ h1 {
   color: var(--hard);
 }
 
+.review-status {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--unreviewed-border);
+  background: var(--unreviewed-bg);
+  color: var(--unreviewed-fg);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.review-status::before {
+  content: '!';
+  content: '!' / '';
+}
+.review-status.reviewed {
+  border-color: var(--reviewed-solid);
+  background: var(--reviewed-solid);
+  color: #fff;
+}
+.review-status.reviewed::before {
+  content: '✓';
+  content: '✓' / '';
+}
+
+.review-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--unreviewed-border);
+  border-radius: var(--radius);
+  background: var(--unreviewed-bg);
+  color: var(--unreviewed-fg);
+  font-size: 0.95rem;
+}
+.review-banner.unreviewed .review-status {
+  background: var(--unreviewed-fg);
+  border-color: var(--unreviewed-fg);
+  color: var(--unreviewed-bg);
+}
+.review-banner.reviewed {
+  border-color: var(--reviewed-solid);
+  background: var(--reviewed-bg);
+  color: var(--fg);
+}
+
 .q-card {
   display: block;
   padding: 1rem 1.1rem;
@@ -255,6 +318,12 @@ h1 {
   border-color: var(--border-strong);
   text-decoration: none;
   transform: translateY(-1px);
+}
+.q-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 .q-card-title {
   color: var(--fg);
@@ -409,6 +478,7 @@ h1 {
 }
 
 .quiz-progress {
+  gap: 0.75rem;
   font-size: 0.85rem;
   color: var(--fg-muted);
   margin-bottom: 0.5rem;

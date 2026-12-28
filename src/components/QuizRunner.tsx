@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { ReviewStatus } from '@/lib/constants';
 import { hashSeed, seededShuffle } from '@/lib/seededShuffle';
 
 interface IndexQuestion {
@@ -6,6 +7,7 @@ interface IndexQuestion {
   title: string;
   tags: string[];
   difficulty: 'easy' | 'medium' | 'hard';
+  review: ReviewStatus;
   questionHtml: string;
   answerHtml: string;
 }
@@ -160,7 +162,7 @@ export default function QuizRunner() {
     const skipped = total - rightCount - reviewCount;
     return (
       <div class="quiz-card">
-        <h2 style="margin-top:0">Done — {total} questions reviewed</h2>
+        <h2 style="margin-top:0">Done — {total} questions completed</h2>
         <p style="color: var(--fg-muted); margin: 0 0 1rem">
           <strong style="color: var(--easy)">{rightCount} right</strong> ·{' '}
           <strong style="color: var(--medium)">{reviewCount} to review</strong> ·{' '}
@@ -193,10 +195,10 @@ export default function QuizRunner() {
   return (
     <div class="quiz-card">
       <div class="quiz-progress">
-        <span>
+        <span style="white-space: nowrap">
           {index + 1} / {total}
         </span>
-        <div style="display: flex; gap: 0.4rem; align-items: center">
+        <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end">
           <span class={`difficulty ${current.difficulty}`}>{current.difficulty}</span>
           {current.tags.map((t) => (
             <span key={t} class="tag-chip">
@@ -211,6 +213,9 @@ export default function QuizRunner() {
           const cls = i === index ? 'current' : r ? r : 'pending';
           return <span key={i} class={`quiz-pip ${cls}`} />;
         })}
+      </div>
+      <div style="margin: 0.5rem 0 0.25rem">
+        <span class={`review-status ${current.review}`}>{current.review}</span>
       </div>
       <h2 style="margin: 0.25rem 0 0; font-size: 1.25rem">{current.title}</h2>
       <div

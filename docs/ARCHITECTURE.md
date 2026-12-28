@@ -260,7 +260,7 @@ For each major decision below: what was picked, what alternatives were considere
 **Why:**
 - The build *fails* if a markdown frontmatter doesn't match the schema. You cannot ship a malformed question.
 - TypeScript types for the schema are inferred and flow into every consumer (`entry.data.title`, etc.).
-- We use it to enforce: title length, tag shape (`/^[a-z0-9-]+$/`, max 30 chars), difficulty enum, and required fields.
+- We use it to enforce: title length, tag shape (`/^[a-z0-9-]+$/`, max 30 chars), difficulty enum, required fields, and GitHub handles in `reviewedBy`. Review status is derived from that list, so a question can't be marked reviewed without naming who reviewed it.
 
 We also run a CLI lint script (`scripts/lint-content.ts`) on PRs touching `content/`, which catches the same issues plus a few that aren't expressible in Zod (e.g., the markdown body has both `# Question` and `# Answer` H1 headings). Belt-and-suspenders: Zod blocks bad data from reaching the build, the CLI surfaces it earlier in the PR review.
 

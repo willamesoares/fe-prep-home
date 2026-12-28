@@ -7,6 +7,7 @@ const CONTENT_DIR = join(ROOT, 'content');
 
 const TAG_PATTERN = /^[a-z0-9-]+$/;
 const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+const GITHUB_HANDLE_PATTERN = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i;
 
 interface Issue {
   file: string;
@@ -62,6 +63,22 @@ async function lintFile(file: string): Promise<Issue[]> {
       file: rel,
       message: `difficulty must be one of ${DIFFICULTIES.join(', ')}`,
     });
+  }
+
+  if (data.reviewedBy !== undefined) {
+    // The /propose editor's frontmatter parser only reads inline lists, so a block list would be lost on edit.
+    if (!Array.isArray(data.reviewedBy) || !/^reviewedBy:\s*\[.*\]\s*$/m.test(raw)) {
+      issues.push({ file: rel, message: 'reviewedBy must be a one-line list, e.g. ["github-handle"]' });
+    } else {
+      for (const handle of data.reviewedBy) {
+        if (typeof handle !== 'string' || !GITHUB_HANDLE_PATTERN.test(handle)) {
+          issues.push({
+            file: rel,
+            message: `invalid reviewedBy entry ${JSON.stringify(handle)} — must be a quoted GitHub handle without "@"`,
+          });
+        }
+      }
+    }
   }
 
   const body = parsed.content;

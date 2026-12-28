@@ -5,6 +5,7 @@ export interface ParsedFrontmatter {
   tags?: string[];
   difficulty?: Difficulty;
   author?: string;
+  reviewedBy?: string[];
 }
 
 export function parseFrontmatter(raw: string): { data: ParsedFrontmatter; body: string } {
@@ -18,13 +19,9 @@ export function parseFrontmatter(raw: string): { data: ParsedFrontmatter; body: 
     if (!m) continue;
     const [, key, value] = m;
     if (key === 'tags') {
-      const arr = value.match(/^\[(.*)\]$/);
-      if (arr) {
-        data.tags = arr[1]
-          .split(',')
-          .map((t) => unquote(t))
-          .filter(Boolean);
-      }
+      data.tags = parseInlineList(value);
+    } else if (key === 'reviewedBy') {
+      data.reviewedBy = parseInlineList(value);
     } else if (key === 'title') {
       data.title = unquote(value);
     } else if (key === 'difficulty') {
@@ -35,6 +32,15 @@ export function parseFrontmatter(raw: string): { data: ParsedFrontmatter; body: 
     }
   }
   return { data, body };
+}
+
+function parseInlineList(value: string): string[] | undefined {
+  const arr = value.trim().match(/^\[(.*)\]$/);
+  if (!arr) return undefined;
+  return arr[1]
+    .split(',')
+    .map((t) => unquote(t))
+    .filter(Boolean);
 }
 
 function unquote(s: string): string {

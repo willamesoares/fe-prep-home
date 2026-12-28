@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
-import { DIFFICULTIES, type Difficulty } from '@/lib/constants';
+import { DIFFICULTIES, REVIEW_STATUSES, type Difficulty, type ReviewStatus } from '@/lib/constants';
 
 export interface QuestionMeta {
   slug: string;
   title: string;
   tags: string[];
   difficulty: Difficulty;
+  review: ReviewStatus;
 }
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 export default function QuestionBrowser({ questions, allTags }: Props) {
   const [active, setActive] = useState<Set<string>>(new Set());
   const [activeDiff, setActiveDiff] = useState<Set<Difficulty>>(new Set());
+  const [activeReview, setActiveReview] = useState<ReviewStatus | null>(null);
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -23,10 +25,11 @@ export default function QuestionBrowser({ questions, allTags }: Props) {
     return questions.filter((it) => {
       if (active.size > 0 && !it.tags.some((t) => active.has(t))) return false;
       if (activeDiff.size > 0 && !activeDiff.has(it.difficulty)) return false;
+      if (activeReview && it.review !== activeReview) return false;
       if (q && !it.title.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [questions, active, activeDiff, query]);
+  }, [questions, active, activeDiff, activeReview, query]);
 
   function toggleTag(tag: string) {
     const next = new Set(active);
@@ -52,6 +55,21 @@ export default function QuestionBrowser({ questions, allTags }: Props) {
         onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
         aria-label="Search questions"
       />
+      <div class="filters" role="group" aria-label="Filter by review status">
+        <span class="filters-label">Status:</span>
+        {REVIEW_STATUSES.map((s) => (
+          <button
+            key={s}
+            type="button"
+            class={`tag-chip ${activeReview === s ? 'active' : ''}`}
+            data-clickable
+            onClick={() => setActiveReview(activeReview === s ? null : s)}
+            aria-pressed={activeReview === s}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
       <div class="filters" role="group" aria-label="Filter by tag">
         <span class="filters-label">Tags:</span>
         {allTags.map((tag) => (
@@ -98,7 +116,10 @@ export default function QuestionBrowser({ questions, allTags }: Props) {
         <div>
           {filtered.map((it) => (
             <a key={it.slug} class="q-card" href={`/q/${it.slug}/`}>
-              <div class="q-card-title">{it.title}</div>
+              <div class="q-card-header">
+                <div class="q-card-title">{it.title}</div>
+                <span class={`review-status ${it.review}`}>{it.review}</span>
+              </div>
               <div class="q-card-meta">
                 <span class={`difficulty ${it.difficulty}`}>{it.difficulty}</span>
                 {it.tags.map((t) => (
