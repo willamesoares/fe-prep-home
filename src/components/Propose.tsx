@@ -11,7 +11,7 @@ import {
   storeToken,
   type DeviceCodeResponse,
 } from '@/lib/githubOAuth';
-import { fetchQuestionForEdit, submitQuestion, updateQuestion } from '@/lib/octokit';
+import { fetchLogin, fetchQuestionForEdit, submitQuestion, updateQuestion } from '@/lib/octokit';
 import { slugify } from '@/lib/slug';
 import { TAGS, DIFFICULTIES, TAG_PATTERN, normalizeTag } from '@/lib/constants';
 import { parseFrontmatter } from '@/lib/frontmatter';
@@ -61,6 +61,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
   const [editError, setEditError] = useState<string | null>(null);
   const [author, setAuthor] = useState<string | null>(null);
   const [reviewedBy, setReviewedBy] = useState<string[]>([]);
+  const [markReviewed, setMarkReviewed] = useState(false);
   const [primaryTagLocked, setPrimaryTagLocked] = useState<string | null>(null);
 
   const editorParent = useRef<HTMLDivElement>(null);
@@ -214,14 +215,17 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
     try {
       const primaryTag = Array.from(selectedTags)[0]!;
       const filePath = editPath ?? `content/${primaryTag}/${slugify(title)}.md`;
+      const reviewer = editSlug && markReviewed ? await fetchLogin(auth.token) : null;
+      const alreadyListed = reviewedBy.some((h) => h.toLowerCase() === reviewer?.toLowerCase());
+      const reviewers = reviewer && !alreadyListed ? [...reviewedBy, reviewer] : reviewedBy;
       const frontmatter = [
         '---',
         `title: ${JSON.stringify(title.trim())}`,
         `tags: [${Array.from(selectedTags).join(', ')}]`,
         `difficulty: ${difficulty}`,
         ...(author ? [`author: ${JSON.stringify(author)}`] : []),
-        ...(reviewedBy.length > 0
-          ? [`reviewedBy: [${reviewedBy.map((h) => JSON.stringify(h)).join(', ')}]`]
+        ...(reviewers.length > 0
+          ? [`reviewedBy: [${reviewers.map((h) => JSON.stringify(h)).join(', ')}]`]
           : []),
         '---',
         '',
@@ -235,9 +239,10 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
         `**Title:** ${title}`,
         `**Tags:** ${Array.from(selectedTags).join(', ')}`,
         `**Difficulty:** ${difficulty}`,
+        ...(reviewer ? [`**Review:** ${reviewer} checked this question and answer.`] : []),
         ...(reviewedBy.length > 0
           ? [
-              `**Reviewed by:** ${reviewedBy.join(', ')} (remove from \`reviewedBy\` if this edit changes what the answer claims)`,
+              `**Already reviewed by:** ${reviewedBy.join(', ')} (remove from \`reviewedBy\` if this edit changes what the answer claims)`,
             ]
           : []),
       ].join('\n');
@@ -422,6 +427,22 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
           Must include `# Question` and `# Answer` H1 headings. Triple-backtick code fences are
           highlighted on the site.
         </p>
+        {editSlug && !editError && (
+          <label class="review-check">
+            <input
+              type="checkbox"
+              checked={markReviewed}
+              onChange={(e) => setMarkReviewed((e.target as HTMLInputElement).checked)}
+            />
+            <span>
+              <strong>I reviewed this question</strong>
+              <span class="review-check-hint">
+                I checked the answer, including any edits above, and it's correct. Your GitHub handle
+                will be listed as a reviewer once the pull request is merged.
+              </span>
+            </span>
+          </label>
+        )}
         {submitError && (
           <div class="propose-warning" style="margin-bottom: 1rem">
             {submitError}

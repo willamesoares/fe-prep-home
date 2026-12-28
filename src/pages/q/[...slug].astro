@@ -56,7 +56,10 @@ const [questionHtml, answerHtml] = await Promise.all([
             ))}.
           </>
         ) : (
-          'No one has reviewed this question yet, so the answer may contain mistakes.'
+          <>
+            No one has reviewed this question yet, so the answer may contain mistakes.{' '}
+            <a href={`/propose?edit=${entry.id}`}>Help review it</a>.
+          </>
         )}
       </span>
     </div>

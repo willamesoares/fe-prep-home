@@ -69,6 +69,11 @@ export async function submitQuestion({
   return { prUrl: pr.data.html_url };
 }
 
+export async function fetchLogin(token: string): Promise<string> {
+  const octokit = new Octokit({ auth: token });
+  return (await octokit.rest.users.getAuthenticated()).data.login;
+}
+
 async function waitForFork(octokit: Octokit, owner: string, repo: string) {
   for (let i = 0; i < 20; i++) {
     try {

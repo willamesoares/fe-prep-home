@@ -36,13 +36,16 @@ Questions are drafted with AI, and each one shows as **unreviewed** until a pers
 To review one:
 
 1. Read the question and answer. Check the claims, run the code samples, and fix anything wrong.
-2. Add your GitHub handle to the frontmatter, on one line:
+2. On the question's page, choose **Help review it** or **Propose an edit on GitHub**, tick
+   **I reviewed this question** and submit. This adds your handle and opens the PR for you.
+
+   To do it by hand instead, add your GitHub handle to the frontmatter, on one line, and open a PR:
 
    ```yaml
    reviewedBy: ["your-handle"]
    ```
 
-3. Open a PR. The question shows as **reviewed** once it's merged.
+3. The question shows as **reviewed** once the PR is merged.
 
 If a question already has reviewers, add yourself to the list. If an edit changes what a reviewed
 answer claims, remove `reviewedBy` so the question goes back to unreviewed.
