@@ -267,10 +267,6 @@ h1 {
   text-transform: capitalize;
   white-space: nowrap;
 }
-.review-status::before {
-  content: '!';
-  content: '!' / '';
-}
 .review-status.reviewed {
   border-color: var(--reviewed-solid);
   background: var(--reviewed-solid);
