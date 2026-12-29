@@ -16,6 +16,26 @@ export const TAGS = [
 
 export type Tag = (typeof TAGS)[number];
 
+const TAG_LABELS: Record<Tag, string> = {
+  react: 'React',
+  js: 'JavaScript',
+  css: 'CSS',
+  html: 'HTML',
+  typescript: 'TypeScript',
+  performance: 'Performance',
+  'state-management': 'State management',
+  architecture: 'Architecture',
+  'design-patterns': 'Design patterns',
+  testing: 'Testing',
+  algorithm: 'Algorithms',
+  a11y: 'Accessibility',
+  tooling: 'Tooling',
+};
+
+export function tagLabel(tag: string): string {
+  return TAG_LABELS[tag as Tag] ?? tag;
+}
+
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 

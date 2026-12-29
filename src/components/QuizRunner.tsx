@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { ReviewStatus } from '@/lib/constants';
+import TitleText from '@/components/TitleText';
+import { tagLabel, type ReviewStatus } from '@/lib/constants';
 import { hashSeed, seededShuffle } from '@/lib/seededShuffle';
 
 interface IndexQuestion {
@@ -82,6 +83,8 @@ export default function QuizRunner() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      const onControl = (e.target as HTMLElement).closest('a, button, input, summary');
+      if (onControl) return;
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         if (status.kind === 'ready') setSide((s) => (s === 'question' ? 'answer' : 'question'));
@@ -149,7 +152,7 @@ export default function QuizRunner() {
       <div class="quiz-card">
         <p>{status.message}</p>
         <a class="btn" href="/quiz">
-          ← Back to quiz setup
+          Back to quiz setup
         </a>
       </div>
     );
@@ -162,13 +165,13 @@ export default function QuizRunner() {
     const skipped = total - rightCount - reviewCount;
     return (
       <div class="quiz-card">
-        <h2 style="margin-top:0">Done — {total} questions completed</h2>
-        <p style="color: var(--fg-muted); margin: 0 0 1rem">
-          <strong style="color: var(--easy)">{rightCount} right</strong> ·{' '}
-          <strong style="color: var(--medium)">{reviewCount} to review</strong> ·{' '}
-          <span>{skipped} skipped</span>
+        <h1 class="quiz-title">
+          You knew {rightCount} of {total}
+        </h1>
+        <p>
+          {reviewCount} to go over again, {skipped} skipped.
         </p>
-        <p style="color: var(--fg-muted)">Share this quiz to challenge someone with the same set:</p>
+        <p class="hint">Send this link to give someone the same questions:</p>
         <ShareBox url={shareUrl} />
         <div class="quiz-actions" style="margin-top: 1rem">
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
@@ -195,17 +198,10 @@ export default function QuizRunner() {
   return (
     <div class="quiz-card">
       <div class="quiz-progress">
-        <span style="white-space: nowrap">
-          {index + 1} / {total}
+        <span>
+          Question {index + 1} of {total}
         </span>
-        <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end">
-          <span class={`difficulty ${current.difficulty}`}>{current.difficulty}</span>
-          {current.tags.map((t) => (
-            <span key={t} class="tag-chip">
-              {t}
-            </span>
-          ))}
-        </div>
+        <a href="/quiz">New quiz</a>
       </div>
       <div class="quiz-pips" aria-hidden="true">
         {status.questions.map((_, i) => {
@@ -214,13 +210,18 @@ export default function QuizRunner() {
           return <span key={i} class={`quiz-pip ${cls}`} />;
         })}
       </div>
-      <div style="margin: 0.5rem 0 0.25rem">
+      <h1 class="quiz-title">
+        <TitleText title={current.title} />
+      </h1>
+      <div class="quiz-meta">
+        <span>
+          <span class="difficulty">{current.difficulty}</span>, {current.tags.map(tagLabel).join(', ')}
+        </span>
         <span class={`review-status ${current.review}`}>{current.review}</span>
       </div>
-      <h2 style="margin: 0.25rem 0 0; font-size: 1.25rem">{current.title}</h2>
       <div
         key={`${index}-${side}`}
-        class="quiz-side"
+        class="quiz-side qa-content"
         dangerouslySetInnerHTML={{
           __html: side === 'question' ? current.questionHtml : current.answerHtml,
         }}
@@ -228,10 +229,10 @@ export default function QuizRunner() {
       <div class="quiz-actions">
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
           <button class="btn" type="button" onClick={retreat} disabled={index === 0}>
-            ← Prev
+            Previous
           </button>
           <button
-            class="btn primary"
+            class={`btn ${side === 'question' ? 'primary' : ''}`}
             type="button"
             onClick={() => setSide(side === 'question' ? 'answer' : 'question')}
           >
@@ -241,20 +242,20 @@ export default function QuizRunner() {
         {side === 'answer' ? (
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
             <button class="btn btn-review" type="button" onClick={() => markAndAdvance('review')}>
-              Review
+              Go over again
             </button>
             <button class="btn btn-right" type="button" onClick={() => markAndAdvance('right')}>
-              Got it →
+              Knew it
             </button>
           </div>
         ) : (
           <button class="btn" type="button" onClick={advance}>
-            {index + 1 === total ? 'Finish' : 'Next →'}
+            {index + 1 === total ? 'Finish' : 'Skip'}
           </button>
         )}
       </div>
-      <p style="margin: 1rem 0 0; font-size: 0.78rem; color: var(--fg-subtle); text-align: center">
-        Tip: Space toggles question/answer · ← → moves between cards
+      <p class="quiz-keys">
+        <kbd>Space</kbd> flips the card, <kbd>←</kbd> <kbd>→</kbd> move between questions.
       </p>
     </div>
   );

@@ -271,16 +271,16 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
 
   if (result) {
     return (
-      <div class="quiz-card">
+      <div class="panel">
         <h2 style="margin-top: 0">
-          Thanks — your {editSlug ? 'edit' : 'question'} is submitted
+          Thanks! Your {editSlug ? 'edit' : 'question'} is submitted
         </h2>
         <p>
           Your pull request is now open. A maintainer will review it and the change will appear
           on the site once merged.
         </p>
         <a class="btn primary" href={result.prUrl} target="_blank" rel="noopener noreferrer">
-          View PR on GitHub →
+          View the pull request
         </a>
       </div>
     );
@@ -290,8 +290,8 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
     <div>
       {editSlug && (
         <div
-          class="quiz-card"
-          style="margin-bottom: 1rem; padding: 0.75rem 1rem; font-size: 0.9rem"
+          class="panel"
+          style="margin-bottom: 1rem; padding: 0.75rem 1rem"
         >
           {editLoading ? (
             <>Loading <code>content/{editSlug}.md</code>…</>
@@ -321,10 +321,10 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
         </label>
         <div style="margin-bottom: 0.75rem">
           <div style="font-weight: 600; margin-bottom: 0.4rem">Tags</div>
-          <div style="font-size: 0.78rem; color: var(--fg-subtle); margin: 0 0 0.4rem">
+          <div style="font-size: 0.9rem; color: var(--fg-muted); margin: 0 0 0.4rem">
             Suggested tags
           </div>
-          <div class="filters" style="margin: 0">
+          <div class="tag-picker">
             {suggestedTags.map((tag) => {
               const locked = primaryTagLocked === tag;
               return (
@@ -336,7 +336,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
                   onClick={() => toggleTag(tag)}
                   aria-pressed={selectedTags.has(tag)}
                   disabled={locked}
-                  title={locked ? 'Primary tag — fixed in edit mode' : undefined}
+                  title={locked ? 'The primary tag is fixed when editing' : undefined}
                   style={locked ? 'cursor: not-allowed; opacity: 0.85' : undefined}
                 >
                   {tag}
@@ -346,10 +346,10 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
           </div>
           {Array.from(selectedTags).some((t) => !suggestedTags.includes(t)) && (
             <>
-              <div style="font-size: 0.78rem; color: var(--fg-subtle); margin: 0.6rem 0 0.4rem">
+              <div style="font-size: 0.9rem; color: var(--fg-muted); margin: 0.6rem 0 0.4rem">
                 Custom tags
               </div>
-              <div class="filters" style="margin: 0">
+              <div class="tag-picker">
                 {Array.from(selectedTags)
                   .filter((t) => !suggestedTags.includes(t))
                   .map((tag) => {
@@ -363,7 +363,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
                         onClick={() => toggleTag(tag)}
                         aria-pressed={true}
                         disabled={locked}
-                        title={locked ? 'Primary tag — fixed in edit mode' : 'Click to remove'}
+                        title={locked ? 'The primary tag is fixed when editing' : 'Click to remove'}
                         style={locked ? 'cursor: not-allowed; opacity: 0.85' : undefined}
                       >
                         {tag}{locked ? '' : ' ×'}
@@ -398,7 +398,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
           {tagError && (
             <p style="font-size: 0.78rem; color: var(--hard); margin: 0.4rem 0 0">{tagError}</p>
           )}
-          <p style="font-size: 0.78rem; color: var(--fg-subtle); margin: 0.4rem 0 0">
+          <p style="font-size: 0.9rem; color: var(--fg-muted); margin: 0.4rem 0 0">
             First tag = folder the file lives in. Custom tags must be lowercase letters, numbers, and dashes.
           </p>
         </div>
@@ -423,7 +423,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
           ref={editorParent}
           style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-height: 360px; background: var(--bg-elev)"
         />
-        <p style="font-size: 0.78rem; color: var(--fg-subtle); margin: 0.4rem 0 1rem">
+        <p style="font-size: 0.9rem; color: var(--fg-muted); margin: 0.4rem 0 1rem">
           Must include `# Question` and `# Answer` H1 headings. Triple-backtick code fences are
           highlighted on the site.
         </p>
@@ -484,11 +484,11 @@ function AuthPanel({
     );
   }
   if (auth.kind === 'requesting') {
-    return <div class="quiz-card">Requesting device code…</div>;
+    return <div class="panel">Requesting device code…</div>;
   }
   if (auth.kind === 'verifying') {
     return (
-      <div class="quiz-card">
+      <div class="panel">
         <h3 style="margin-top: 0">Finish signing in</h3>
         <p>
           Open <a href={auth.device.verification_uri} target="_blank" rel="noopener noreferrer">
@@ -518,7 +518,7 @@ function AuthPanel({
     );
   }
   return (
-    <div class="quiz-card">
+    <div class="panel">
       <h3 style="margin-top: 0">Sign in to submit</h3>
       <p style="color: var(--fg-muted); margin: 0 0 1rem">
         Your submission opens a pull request from your fork. Maintainers review it and merge it

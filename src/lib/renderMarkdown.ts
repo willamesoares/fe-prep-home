@@ -26,7 +26,7 @@ let highlighterPromise: Promise<Highlighter> | null = null;
 function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: ['github-light', 'github-dark'],
+      themes: ['github-light-default', 'github-dark-default'],
       langs: LANGUAGES,
     });
   }
@@ -59,7 +59,7 @@ export async function renderMarkdown(markdown: string): Promise<string> {
         }
         return highlighter.codeToHtml(raw, {
           lang,
-          themes: { light: 'github-light', dark: 'github-dark' },
+          themes: { light: 'github-light-default', dark: 'github-dark-default' },
         });
       },
     },

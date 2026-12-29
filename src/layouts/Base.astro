@@ -6,8 +6,15 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Frontend interview prep — categorized Q&A flashcards.' } = Astro.props;
-const fullTitle = title === 'fe-prep' ? title : `${title} · fe-prep`;
+const { title, description = 'Frontend interview questions and answers, sorted by topic.' } = Astro.props;
+const plainTitle = title.replaceAll('`', '');
+const fullTitle = title === 'fe-prep' ? title : `${plainTitle} · fe-prep`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Questions', current: path === '/' || path.startsWith('/q/') },
+  { href: '/quiz', label: 'Quiz', current: path.startsWith('/quiz') },
+  { href: '/propose', label: 'Propose', current: path.startsWith('/propose') },
+];
 ---
 
 <!DOCTYPE html>
@@ -15,18 +22,18 @@ const fullTitle = title === 'fe-prep' ? title : `${title} · fe-prep`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description.replaceAll('`', '')} />
     <title>{fullTitle}</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='22'>📘</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='5' width='32' height='22' fill='%23ffe14d'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='21' fill='%23191c1f'>fe</text></svg>" />
   </head>
   <body>
     <header class="site-header">
       <div class="container site-header-inner">
-        <a href="/" class="brand">fe-prep<span class="brand-dot">.</span></a>
-        <nav class="site-nav">
-          <a href="/">Browse</a>
-          <a href="/quiz">Quiz</a>
-          <a href="/propose">Propose</a>
+        <a href="/" class="brand"><mark>fe</mark>-prep</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>
+          ))}
         </nav>
       </div>
     </header>
@@ -34,11 +41,10 @@ const fullTitle = title === 'fe-prep' ? title : `${title} · fe-prep`;
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <div>
-          Free and open. Content lives on GitHub —
-          <a href="/propose">contribute a question</a>.
-        </div>
+      <div class="container site-footer-inner">
+        <p>
+          Missing a question you were asked? <a href="/propose">Add it</a>.
+        </p>
         <nav class="site-footer-links" aria-label="Project docs">
           <a href="https://github.com/willamesoares/fe-prep-home/blob/main/docs/ARCHITECTURE.md">Architecture</a>
           <a href="https://github.com/willamesoares/fe-prep-home/blob/main/docs/DIAGRAMS.md">Diagrams</a>

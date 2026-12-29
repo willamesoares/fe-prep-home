@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { tagLabel } from '@/lib/constants';
 import { randomSeed } from '@/lib/seededShuffle';
 
 interface Props {
@@ -36,11 +37,9 @@ export default function QuizSetup({ allTags, tagCounts, totalCount }: Props) {
   return (
     <form class="quiz-setup" onSubmit={start}>
       <fieldset>
-        <legend>Categories</legend>
-        <p style="font-size: 0.85rem; color: var(--fg-muted); margin: 0 0 0.75rem">
-          Pick one or more, or leave empty for all.
-        </p>
-        <div class="filters" style="margin: 0">
+        <legend>Topics</legend>
+        <p class="hint">Leave these alone to be asked about everything.</p>
+        <div class="tag-picker">
           {allTags.map((tag) => (
             <button
               key={tag}
@@ -50,7 +49,7 @@ export default function QuizSetup({ allTags, tagCounts, totalCount }: Props) {
               onClick={() => toggle(tag)}
               aria-pressed={selected.has(tag)}
             >
-              {tag} ({tagCounts[tag]})
+              {tagLabel(tag)} <span class="tag-chip-count">{tagCounts[tag]}</span>
             </button>
           ))}
         </div>
@@ -66,13 +65,13 @@ export default function QuizSetup({ allTags, tagCounts, totalCount }: Props) {
             value={count}
             onInput={(e) => setCount(Math.max(1, Number((e.target as HTMLInputElement).value)))}
           />
-          <span style="margin-left: 0.5rem; color: var(--fg-muted); font-size: 0.85rem">
+          <span class="hint">
             of {availableCount} available
           </span>
         </label>
       </fieldset>
       <button type="submit" class="btn primary" disabled={availableCount === 0}>
-        Start quiz →
+        Start quiz
       </button>
     </form>
   );

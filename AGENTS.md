@@ -42,6 +42,7 @@ src/content/config.ts        Zod schema for question frontmatter
 src/styles/global.css        global styles
 scripts/lint-content.ts      CI content linter
 workers/oauth-proxy/         Cloudflare Worker (CORS proxy for GitHub OAuth)
+docs/DESIGN.md               visual direction and rules for UI changes
 docs/ARCHITECTURE.md         deep dive: rationale + alternatives considered
 .github/workflows/           deploy.yml, lint-content.yml
 ```
@@ -106,6 +107,11 @@ and **unreviewed** otherwise. The status is derived (`reviewStatus` in
 - **Cache-control split at deploy** (`.github/workflows/deploy.yml`): hashed
   assets are immutable, `*.html` and `*.json` are `no-cache`. Preserve this if
   editing the workflow.
+
+## Visual design
+
+Read [docs/DESIGN.md](docs/DESIGN.md) before changing anything a visitor sees. It
+names the one reference the design follows and the defaults to avoid.
 
 ## Code style
 

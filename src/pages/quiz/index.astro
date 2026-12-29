@@ -18,12 +18,12 @@ const usedTags = Object.keys(tagCounts).sort(
 );
 ---
 
-<Base title="Quiz" description="Spin up a quick set of frontend interview questions.">
-  <section style="padding: 2rem 0 0.5rem">
-    <h1>Quiz mode</h1>
-    <p style="color: var(--fg-muted); margin: 0 0 1rem">
-      Pick categories and a count. You'll flip through the cards one at a time and can share the
-      result URL to give someone the same set.
+<Base title="Quiz" description="Quiz yourself on frontend interview questions.">
+  <section class="page-intro">
+    <h1>Set up a quiz</h1>
+    <p>
+      You get one question at a time and decide whether you knew the answer. The quiz link always
+      opens the same set, so you can send it to someone else.
     </p>
   </section>
   <QuizSetup client:load allTags={usedTags} tagCounts={tagCounts} totalCount={entries.length} />
