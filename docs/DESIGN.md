@@ -24,7 +24,8 @@ reader has marked something. Use that one reference to settle new decisions.
 ## Writing
 
 Say what the page does in the words you would use to a friend. Avoid slogans,
-arrows in button labels, emoji, and em dashes in interface text. Topics are shown
+arrows in button labels, and emoji. Don't use em dashes, in the interface or in
+questions and answers. Topics are shown
 by name (`tagLabel` in `src/lib/constants.ts`), not by slug.
 
 ## Checking a change

@@ -1,5 +1,5 @@
 ---
-title: "Render props vs custom hooks — is there a reason to still use render props?"
+title: "Render props vs custom hooks: is there a reason to still use render props?"
 tags: [design-patterns, react]
 difficulty: medium
 ---
@@ -31,7 +31,7 @@ function Counter() {
 
 Clean, composable, no extra component in the tree. 95% of "share this logic" cases.
 
-**Where render props still earn their keep:**
+**Where render props still make sense:**
 
 1. **You need to inject markup, not just values.** A `<VirtualList>` needs to render the items itself (it controls scroll, windowing, measurement) but the consumer decides what each row looks like:
 
@@ -41,11 +41,11 @@ Clean, composable, no extra component in the tree. 95% of "share this logic" cas
    </VirtualList>
    ```
 
-   A hook can't do this — the rendering is owned by the library.
+   A hook can't do this, because the rendering is owned by the library.
 
-2. **Headless component libraries.** Downshift, React Table, React Hook Form's `Controller` — they expose render props because they need to wrap your render in their own behavior (refs, accessibility, focus management). A hook returns props you'd have to spread yourself; render props apply them for you.
+2. **Headless component libraries.** Downshift, React Table, React Hook Form's `Controller` expose render props because they need to wrap your render in their own behavior (refs, accessibility, focus management). A hook returns props you'd have to spread yourself; render props apply them for you.
 
-3. **You want a hard contract on what gets rendered.** Render props let the library guarantee "exactly one element with these ARIA attributes." A hook can't enforce that — the consumer might forget to spread the props.
+3. **You want a hard contract on what gets rendered.** Render props let the library guarantee "exactly one element with these ARIA attributes." A hook can't enforce that, because the consumer might forget to spread the props.
 
 4. **Conditional access to a resource.** A `<RequireAuth>{(user) => …}</RequireAuth>` makes "you can only render this with a user" enforceable at the type level.
 
@@ -61,4 +61,4 @@ const { x, y } = useMousePosition();
 
 Wrapping logic in JSX where a function call would do is just nesting for its own sake.
 
-**The honest verdict:** prefer hooks. Reach for render props when the library, not the consumer, owns the render tree.
+**In short:** prefer hooks. Reach for render props when the library, not the consumer, owns the render tree.

@@ -28,7 +28,7 @@ The parent owns the state; the children read it via context. The consumer compos
 **What it solves:**
 
 - **Prop explosion.** A prop-driven `<Tabs items={[...]} renderTab={...} renderPanel={...} />` quickly grows 12 props none of which compose well.
-- **Layout flexibility.** Consumers can put a sidebar between the list and the panel, wrap a trigger in a tooltip, drop a panel anywhere — without API additions.
+- **Layout flexibility.** Consumers can put a sidebar between the list and the panel, wrap a trigger in a tooltip, or drop a panel anywhere, with no API additions.
 - **Discoverability.** `<Tabs.` autocompletes to a small, documented surface. Better than reading the props table.
 
 **Implementation sketch:**
@@ -63,7 +63,7 @@ Tabs.Panel = function Panel({ value: own, children }) {
 **The costs you should name:**
 
 - **Implicit coupling.** `Tabs.Trigger` outside of `Tabs` either crashes or silently does nothing. Throw a clear error in the context check.
-- **Cloning children with `React.Children.map` is a smell.** Use context instead — children-cloning breaks down with fragments, conditional renders, and wrapper components.
+- **Cloning children with `React.Children.map` is a smell.** Use context instead, because children-cloning breaks down with fragments, conditional renders, and wrapper components.
 - **Harder to type.** TypeScript generics on the value type need careful threading through context. Worth it for shared UI primitives; overkill for a one-off.
 
 When to reach for it:
@@ -74,6 +74,6 @@ When to reach for it:
 When NOT to:
 
 - A one-off component used in three places. A flat props API is shorter and clearer.
-- The "children" are really a list of data — that's `items={[...]}` territory.
+- The "children" are really a list of data. Use an `items={[...]}` prop.
 
 Radix UI, Reach UI, and Headless UI all use this pattern. Reading their source is the fastest way to internalize the trade-offs.

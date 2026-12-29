@@ -1,5 +1,5 @@
 ---
-title: "Two Sum — the hash map pattern"
+title: "Two Sum and the hash map pattern"
 tags: [algorithm]
 difficulty: easy
 ---
@@ -10,7 +10,7 @@ Given an array of integers and a target, return the indices of the two numbers t
 
 # Answer
 
-The brute force is two nested loops — O(n²):
+The brute force is two nested loops, which is O(n²):
 
 ```js
 for (let i = 0; i < nums.length; i++)

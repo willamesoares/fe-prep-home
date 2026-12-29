@@ -5,12 +5,12 @@ difficulty: medium
 ---
 # Question
 
-When running a React app in development mode, components often appear to render twice — `console.log` statements fire
+When running a React app in development mode, components often appear to render twice: `console.log` statements fire
 twice, effects run twice, etc. Why does this happen, and is it a bug?
 
 # Answer
 
-It's intentional. When `<StrictMode>` is enabled (which `create-react-app`, Vite, and Next.js do by default in development), React intentionally double-invokes the following in dev only:
+It's intentional. When `<StrictMode>` is enabled (which `create-react-app`, Vite, and Next.js do by default in development), React double-invokes the following in dev only:
 
 - Component function bodies
 - `useState`, `useMemo`, and `useReducer` initializer functions
@@ -32,5 +32,5 @@ first time you load the page instead of after a refactor months later.
 
 - Never rely on an effect running exactly once. Write effects so that _setup + cleanup + setup_ gives the same end state
   as _setup_.
-- StrictMode does **not** run twice in production builds — your users won't see it.
+- StrictMode does **not** run twice in production builds, so your users won't see it.
 - If you see something firing twice in dev and it's a problem, the bug is almost always in your code, not React.

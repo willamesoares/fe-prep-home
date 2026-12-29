@@ -1,5 +1,5 @@
 ---
-title: "ESM vs CommonJS — what's actually different at runtime?"
+title: "ESM vs CommonJS: what's different at runtime?"
 tags: [js, tooling]
 difficulty: medium
 ---
@@ -29,7 +29,7 @@ export function inc() { n++; }
 import { n, inc } from './counter.js';
 console.log(n); // 0
 inc();
-console.log(n); // 1  — live binding
+console.log(n); // 1, live binding
 ```
 
 In CJS, the equivalent would log `0, 0` if `n` was destructured.
@@ -37,7 +37,7 @@ In CJS, the equivalent would log `0, 0` if `n` was destructured.
 **`this` and globals**
 
 - Top-level `this` in CJS is `module.exports`; in ESM it's `undefined`.
-- ESM has no `__dirname`, `__filename`, `require`, `module`, `exports`. Use `import.meta.url` + `fileURLToPath` instead.
+- ESM has no `__dirname`, `__filename`, `require`, `module`, `exports`. In Node, use `import.meta.dirname` and `import.meta.filename` (20.11+), or `fileURLToPath(import.meta.url)` in older versions.
 
 **Async**
 
@@ -45,5 +45,5 @@ In CJS, the equivalent would log `0, 0` if `n` was destructured.
 
 **Interop**
 
-- ESM can import CJS, but only the default export (the whole `module.exports`) — not named exports, unless the bundler synthesizes them.
-- CJS can't `require()` an ESM file directly (sync vs async). Use dynamic `import()`.
+- ESM can import CJS. The default import is the whole `module.exports`. Named imports also work when Node can detect the export names by static analysis, which fails for exports built dynamically.
+- CJS can `require()` an ESM file in current Node (on by default since 22.12), unless that module or something it imports uses top-level `await`. In older versions, or with top-level `await`, use dynamic `import()`.

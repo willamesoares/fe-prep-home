@@ -10,7 +10,7 @@ The mobile team wants different fields than the web team. The web team wants one
 
 # Answer
 
-A **Backend-for-Frontend** is a thin server, owned by the frontend team, that sits between the client and your backend services. Its job is to shape data for *one specific client* — not to host business logic.
+A **Backend-for-Frontend** is a thin server, owned by the frontend team, that sits between the client and your backend services. Its job is to shape data for *one specific client*. Business logic stays in the services behind it.
 
 ```
 mobile app  ──► mobile BFF  ──┐
@@ -23,7 +23,7 @@ What it solves:
 
 - **Over-fetching / under-fetching.** REST endpoints designed for one consumer rarely fit a second. BFF can return exactly what one screen needs.
 - **Latency from N+1 calls.** Six round trips from a phone over 3G is brutal. One round trip from the BFF on the same network as your services is cheap.
-- **Auth/secret handling.** API keys, OAuth refresh, signed requests live server-side — never in the client bundle.
+- **Auth/secret handling.** API keys, OAuth refresh, signed requests live server-side, never in the client bundle.
 - **Versioning.** Mobile clients shipped two years ago still call the BFF. The BFF translates to whatever the current backend looks like.
 
 When you don't need one:
@@ -34,9 +34,9 @@ When you don't need one:
 
 Practical guidance:
 
-- **Keep it boring.** A BFF is a translator, not a place for business logic. Logic in the BFF tends to drift from logic in the real services.
+- **Keep it boring.** A BFF translates. Logic in the BFF tends to drift from logic in the real services.
 - **Own it like a service.** Logs, metrics, error budgets, runbooks. "It's just a thin layer" is how thin layers turn into critical paths nobody understands.
 - **Cache aggressively.** Most BFF responses are derivable from upstream. Cache at the BFF, not the client.
-- **Pick the right runtime.** Edge runtimes (Cloudflare Workers, Vercel Functions) are well-suited — they're stateless, geographically close to users, and cheap to scale.
+- **Pick the right runtime.** Edge runtimes (Cloudflare Workers, Vercel Functions) are well-suited: they're stateless, geographically close to users, and cheap to scale.
 
-The lazy alternative: a Next.js / Remix / Nuxt app with API routes. You get BFF semantics without operating a separate service. Many teams should start there and only extract when ownership warrants it.
+The low-effort alternative is a Next.js / Remix / Nuxt app with API routes. You get BFF semantics without operating a separate service. Many teams should start there and only extract when ownership warrants it.

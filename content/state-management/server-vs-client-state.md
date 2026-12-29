@@ -42,9 +42,9 @@ That hook call handles caching, deduplication, refetching, and lifecycle. The sa
 
 **Where it doesn't apply:**
 
-- **WebSocket / streaming data** — not request/response shaped. Push your own store, or use a library built for that.
-- **Persistent local-first state** — IndexedDB-backed offline apps benefit from libraries like Replicache or Yjs.
-- **Truly client-only state** — modal open/closed, form draft, theme. Use `useState`, context, or Zustand.
+- **WebSocket / streaming data**: not request/response shaped. Push your own store, or use a library built for that.
+- **Persistent local-first state**: IndexedDB-backed offline apps benefit from libraries like Replicache or Yjs.
+- **Truly client-only state**: modal open/closed, form draft, theme. Use `useState`, context, or Zustand.
 
 **Mental flip that helps:**
 

@@ -14,7 +14,7 @@ Sliding window turns "look at every subarray/substring of size k" (O(n·k) or O(
 
 Two flavors:
 
-**Fixed size** — window of length k. Slide one step at a time; add the new element, remove the leaving one.
+**Fixed size:** a window of length k. Slide one step at a time; add the new element, remove the leaving one.
 
 ```js
 // Max sum of any window of size k
@@ -30,7 +30,7 @@ function maxSum(nums, k) {
 }
 ```
 
-**Variable size** — grow and shrink the window based on a constraint. Two pointers `left` and `right`; advance `right` to grow, advance `left` to shrink when a condition is violated.
+**Variable size:** grow and shrink the window based on a constraint. Two pointers `left` and `right`; advance `right` to grow, advance `left` to shrink when a condition is violated.
 
 ```js
 // Longest substring without repeating characters

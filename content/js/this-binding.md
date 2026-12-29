@@ -19,10 +19,10 @@ For a regular `function`, `this` is determined **at call time** by how the funct
 
 ```js
 const obj = { x: 1, get() { return this.x; } };
-obj.get();              // 1   — method call
+obj.get();              // 1, method call
 const g = obj.get;
-g();                    // undefined (strict) — plain call, lost `this`
-g.call({ x: 99 });      // 99  — explicit binding
+g();                    // undefined (strict), plain call, lost `this`
+g.call({ x: 99 });      // 99, explicit binding
 ```
 
 **Arrow functions are different.** They don't have their own `this`; they capture `this` from the enclosing lexical scope at the time they're created. None of the four rules above apply. `.call(obj, ...)` on an arrow function does not change `this`.

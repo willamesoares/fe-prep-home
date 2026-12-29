@@ -14,7 +14,7 @@ The visual rendering is identical. What you lose is everything **non-visual**:
 
 **Screen readers** announce landmarks. A screen reader user can jump to "main", "navigation", or "search" with a single keystroke. With all divs, they have no map of the page.
 
-**Default keyboard behavior.** `<button>` is focusable, fires on Enter and Space, and announces as "button." `<div onClick>` is none of those — you have to manually add `tabindex`, key handlers, and an ARIA role, and you'll still miss edge cases (Windows High Contrast, voice control software).
+**Default keyboard behavior.** `<button>` is focusable, fires on Enter and Space, and announces as "button." `<div onClick>` does none of that. You have to manually add `tabindex`, key handlers, and an ARIA role, and you'll still miss edge cases (Windows High Contrast, voice control software).
 
 **Form association.** `<label for="x">` connects to `<input id="x">` so clicking the label focuses the field, and screen readers read the label when the field gets focus. A `<div>` can't replace that.
 
@@ -24,7 +24,7 @@ The visual rendering is identical. What you lose is everything **non-visual**:
 - `<article>` → standalone unit (a blog post, a comment)
 - `<section>` → thematic grouping with a heading
 - `<header>`/`<footer>` → page or section header/footer
-- `<button>` vs `<a>` — buttons trigger actions, anchors navigate. Search engines and screen readers treat them differently.
+- `<button>` vs `<a>`: buttons trigger actions, anchors navigate. Search engines and screen readers treat them differently.
 
 **Less code.** A native `<button>` is one tag. A "div button" needs `role="button"`, `tabindex="0"`, key handlers, focus styles, and disabled handling.
 

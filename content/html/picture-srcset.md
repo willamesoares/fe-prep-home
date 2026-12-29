@@ -1,5 +1,5 @@
 ---
-title: "`<picture>` vs `srcset` — which one for what?"
+title: "`<picture>` vs `srcset`: which one for what?"
 tags: [html, performance]
 difficulty: medium
 reviewedBy: ["willamesoares"]
@@ -15,7 +15,7 @@ Both let you ship a different image to different devices. They solve different p
 
 The key difference is who decides. **`srcset` + `sizes` is a hint**: you list the candidates and the browser makes the final choice. **`<picture>` is a rule**: the browser must use the first `<source>` whose `media` and `type` match.
 
-**`srcset` + `sizes`** — same image, **different resolutions**. Browser picks the best one based on viewport and device pixel ratio.
+**`srcset` + `sizes`** is for the same image at **different resolutions**. Browser picks the best one based on viewport and device pixel ratio.
 
 ```html
 <img
@@ -26,9 +26,9 @@ The key difference is who decides. **`srcset` + `sizes` is a hint**: you list th
 >
 ```
 
-`sizes` tells the browser how wide the image will *actually render* at each viewport — without it, the browser assumes 100vw and may pick a too-large file.
+`sizes` tells the browser how wide the image will *actually render* at each viewport. Without it, the browser assumes 100vw and may pick a too-large file.
 
-**`<picture>`** — **different image sources** (different crops, formats, or art direction).
+**`<picture>`** is for **different image sources** (different crops, formats, or art direction).
 
 Format negotiation:
 

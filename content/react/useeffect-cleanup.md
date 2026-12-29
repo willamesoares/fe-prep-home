@@ -19,8 +19,8 @@ useEffect(() => {
 
 The returned function is the **cleanup function**. React runs it in two situations:
 
-1. **Before the effect runs again** — if the effect's dependencies change, React first runs the previous cleanup, then runs the new effect.
-2. **When the component unmounts** — React runs the final cleanup so the effect's side-effects don't leak.
+1. **Before the effect runs again**: if the effect's dependencies change, React first runs the previous cleanup, then runs the new effect.
+2. **When the component unmounts**: React runs the final cleanup so the effect's side-effects don't leak.
 
 Use it to dispose of anything the effect set up: timers, subscriptions, event listeners, network requests (via `AbortController`), DOM mutations.
 

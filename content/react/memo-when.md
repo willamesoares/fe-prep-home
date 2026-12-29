@@ -1,5 +1,5 @@
 ---
-title: "When does React.memo actually help, and when does it just add overhead?"
+title: "When does React.memo help, and when does it just add overhead?"
 tags: [react, performance]
 difficulty: medium
 ---
@@ -12,7 +12,7 @@ difficulty: medium
 
 `React.memo` does a **shallow comparison** of props on every render. If all references are equal, it skips the render. If not, it re-renders normally.
 
-That comparison isn't free. For a component that re-renders cheaply (small JSX, no expensive children), the prop comparison can cost as much as the render itself — sometimes more. That's why it's not the default.
+That comparison isn't free. For a component that re-renders cheaply (small JSX, no expensive children), the prop comparison can cost as much as the render itself, and sometimes more. That's why it's not the default.
 
 **When memo helps:**
 
@@ -39,7 +39,7 @@ function Table({ items, onSelect }) {
 
 If `onSelect` is wrapped in `useCallback` and `item` references are stable across renders, memo skips re-renders of rows whose data didn't change.
 
-**Where memo silently does nothing:**
+**Where memo does nothing:**
 
 ```jsx
 const Child = React.memo(function Child({ config }) { … });
@@ -51,7 +51,7 @@ A new inline object means a new reference. Memo compares references and conclude
 
 Same issue with inline functions, inline arrays, JSX as a prop (`<Child header={<Header />}>`), and spread props from a fresh object.
 
-**A custom equality function exists but rarely earns its keep:**
+**A custom equality function exists but is rarely worth it:**
 
 ```jsx
 React.memo(Component, (prev, next) => prev.item.id === next.item.id);
@@ -59,11 +59,11 @@ React.memo(Component, (prev, next) => prev.item.id === next.item.id);
 
 You're now hand-rolling shallow comparison. If you need this, you're often better restructuring the data or splitting the component.
 
-**Honest rules:**
+**Rules of thumb:**
 
 - **Default: don't memo.** React is fast. Most components don't need it.
 - **Profile before memoizing.** If the React DevTools Profiler doesn't show this component as a problem, don't pre-emptively wrap it.
 - **If you memo, audit the props.** A memoed component with one unstable prop is just slower.
 - **`useMemo` / `useCallback` have the same trap.** They cost work and only pay off when the memoized value is consumed by a memoed child (or used as a dependency).
 
-**The future:** React Compiler (when stable) does this automatically and more accurately than humans. Until then, manual memoization is a precision tool — apply where the Profiler points, not everywhere "just in case."
+**React Compiler** (stable since October 2025) adds this memoization at build time, so in a project that uses it you rarely write `memo` by hand. Without it, memoize where the Profiler points.

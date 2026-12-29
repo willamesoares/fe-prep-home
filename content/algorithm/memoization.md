@@ -1,5 +1,5 @@
 ---
-title: "What is memoization? When does it actually help?"
+title: "What is memoization? When does it help?"
 tags: [algorithm]
 difficulty: easy
 ---
@@ -22,7 +22,7 @@ function fib(n) {
 // fib(40) takes ~1 second; fib(50) is hopeless
 ```
 
-`fib(40)` calls `fib(38)` twice, `fib(37)` three times, `fib(36)` five times — the count itself follows Fibonacci. The work is O(2ⁿ).
+`fib(40)` calls `fib(38)` twice, `fib(37)` three times, `fib(36)` five times. The count itself follows Fibonacci. The work is O(2ⁿ).
 
 Memoize and each subproblem runs once:
 
@@ -42,14 +42,14 @@ Now there are n distinct subproblems, each computed once. O(n) time, O(n) space.
 
 When memoization helps:
 
-- **Pure function** — same input → same output, no side effects.
-- **Overlapping subproblems** — the same arguments come up many times.
-- **Cheap to hash the arguments** — primitives or short strings work great; large objects don't.
+- **Pure function**: same input → same output, no side effects.
+- **Overlapping subproblems**: the same arguments come up many times.
+- **Cheap to hash the arguments**: primitives or short strings work great; large objects don't.
 
 When it doesn't:
 
-- **No overlap** — caching wastes memory. Sorting doesn't benefit from memoization.
-- **Output is huge** — you trade time for memory, but if the memory cost dominates, you've made it worse.
-- **Inputs are objects without a stable identity** — `cache.get({x: 1})` won't hit, because each object literal is a new reference.
+- **No overlap**: caching wastes memory. Sorting doesn't benefit from memoization.
+- **Output is huge**: you trade time for memory, but if the memory cost dominates, you've made it worse.
+- **Inputs are objects without a stable identity**: `cache.get({x: 1})` won't hit, because each object literal is a new reference.
 
 Memoization is also the bridge from top-down recursion to bottom-up dynamic programming. The DP table is essentially the memoization cache, filled iteratively.

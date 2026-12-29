@@ -21,20 +21,20 @@ A table renders 5,000 rows and the page locks up for a second on every render. W
 **When virtualization is the answer:**
 
 - More than ~200 rows AND rows are non-trivial (multiple cells, images, computed values).
-- The user scrolls through them — pagination doesn't fit the UX.
+- The user scrolls through them, and pagination doesn't fit the UX.
 - You measure a slow render in the Profiler tied to row count.
 
 **When it's the wrong answer:**
 
 - The list is short (< 100 items). The library's overhead exceeds the savings.
-- You want full-page `Cmd+F` to find text — virtualized rows that aren't rendered aren't searchable. Browsers can't find what isn't in the DOM.
-- SEO matters — search engines see only the rendered subset.
+- You want full-page `Cmd+F` to find text. The browser can't find rows that aren't in the DOM.
+- SEO matters. Search engines see only the rendered subset.
 
 **Libraries that do this correctly:**
 
-- **TanStack Virtual** — headless, supports dynamic row heights, vertical or horizontal. The current best default.
-- **react-window** — smaller API surface, fast, but requires fixed-size rows (or estimated + measured).
-- **react-virtuoso** — opinionated, includes group-headers, sticky-headers, scroll-to-index out of the box.
+- **TanStack Virtual**: headless, supports dynamic row heights, vertical or horizontal. The current best default.
+- **react-window**: smaller API surface, fast, but requires fixed-size rows (or estimated + measured).
+- **react-virtuoso**: opinionated, includes group-headers, sticky-headers, scroll-to-index out of the box.
 
 **Sketch with TanStack Virtual:**
 
@@ -70,7 +70,7 @@ function VirtualList({ rows }) {
 }
 ```
 
-**The things that always trip people up:**
+**What tends to go wrong:**
 
 1. **Variable row heights.** Use `measureElement` or `estimateSize` + measurement. Wrong heights cause scroll jumps.
 2. **Sticky elements inside rows.** `position: sticky` doesn't work cleanly inside `transform`-positioned rows. Workarounds exist; design around it if possible.
@@ -78,10 +78,10 @@ function VirtualList({ rows }) {
 4. **Animations.** Mounting/unmounting on scroll fights with FLIP animations. Disable transitions on virtualized children.
 5. **Mobile momentum scrolling.** Some libraries lose rows during fast inertial scroll on iOS. Test on a real device.
 
-**The alternative ladder, before reaching for virtualization:**
+**Try these first:**
 
 1. Can you paginate or "load more"? Usually yes, and it's simpler.
 2. Can you lazy-load images and defer formatting? That alone fixes many "slow list" complaints.
-3. Are the rows really the cost, or is each row doing too much work? See [[rerender-causes]].
+3. Are the rows really the cost, or is each row doing too much work? See [What causes unnecessary React re-renders, and how do you spot them?](/q/react/rerender-causes/).
 
-Virtualize when you've exhausted those — not as a first instinct.
+Virtualize once you've ruled those out.

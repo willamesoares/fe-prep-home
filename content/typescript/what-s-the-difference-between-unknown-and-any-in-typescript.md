@@ -10,7 +10,7 @@ When should you reach for each, and why?
 
 # Answer
 
-Both `unknown` and `any` are top types — values of any type are assignable
+Both `unknown` and `any` are top types: values of any type are assignable
 to them. The difference is what you can do with the value _afterwards_.
 
 **`any` disables type checking.** A value typed `any` can be assigned to
@@ -48,6 +48,6 @@ if (typeof value === 'object' && value !== null && 'name' in value) {
   TS, or when interfacing with a library whose types are wrong. Treat
   every `any` as a TODO.
 
-Mental model: `unknown` is "I don't know what this is yet" — TypeScript
-holds you accountable. `any` is "stop bothering me" — TypeScript walks
-away.
+Mental model: `unknown` is "I don't know what this is yet", so TypeScript
+makes you check. `any` is "stop bothering me", so TypeScript
+stops checking.

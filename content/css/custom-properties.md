@@ -1,5 +1,5 @@
 ---
-title: "CSS custom properties (variables) — what makes them different from Sass variables?"
+title: "CSS custom properties (variables): what makes them different from Sass variables?"
 tags: [css]
 difficulty: medium
 ---
@@ -49,6 +49,6 @@ When preprocessor variables still win:
 
 - Constants used in selectors or media query values: `var()` doesn't work in `@media (min-width: var(--md))`.
 - Math you want done at build time so the browser doesn't recompute it.
-- Maps/loops/mixins — preprocessor features that have no CSS equivalent.
+- Maps, loops, and mixins, which are preprocessor features that have no CSS equivalent.
 
 In modern projects, custom properties handle theming and runtime values; preprocessors (or modern features like `@layer` and nesting) handle authoring ergonomics.

@@ -12,7 +12,7 @@ Walk through the design of a feature flag system: where flags live, how the clie
 
 The pieces, in dependency order:
 
-1. **Storage.** Flags need a writable source of truth — a hosted service (LaunchDarkly, Statsig, GrowthBook) or your own table. Optimize for write-then-read-many: writes are infrequent (someone toggling), reads are every request.
+1. **Storage.** Flags need a writable source of truth: a hosted service (LaunchDarkly, Statsig, GrowthBook) or your own table. Optimize for write-then-read-many: writes are infrequent (someone toggling), reads are every request.
 
 2. **Evaluation context.** A flag rarely means "on for everyone." It means "on for users matching {userId, country, plan, cohort}." The evaluator needs a context object. Decide upfront what fields are available and *never* leak PII into flag rules.
 
@@ -38,7 +38,7 @@ Three rules that prevent most outages:
 
 - **Always pass a default.** Every flag read assumes the service might be down. The default is what ships when nobody answers.
 - **Type the flag keys.** A typo is a silent default. Generate a union from your flag config.
-- **Clean up.** Every flag is debt. Pair the rollout PR with a cleanup ticket dated 4–6 weeks out. Old flags rot — codepaths drift, one branch breaks silently.
+- **Clean up.** Every flag is debt. Pair the rollout PR with a cleanup ticket dated 4–6 weeks out. Old flags rot: code paths drift, and one branch breaks without anyone noticing.
 
 Real-world failure modes:
 

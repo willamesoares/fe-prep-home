@@ -10,7 +10,7 @@ What is a closure, and what's the classic bug with closures inside a `for` loop?
 
 # Answer
 
-A **closure** is the pairing of a function with the lexical scope it was defined in. When the function executes, it still has access to variables from that scope — even if the outer function has already returned.
+A **closure** is the pairing of a function with the lexical scope it was defined in. When the function executes, it still has access to variables from that scope, even if the outer function has already returned.
 
 ```js
 function counter() {
@@ -19,7 +19,7 @@ function counter() {
 }
 const inc = counter();
 inc(); // 1
-inc(); // 2  — n survives because the inner function closed over it
+inc(); // 2, n survives because the inner function closed over it
 ```
 
 The classic `var` loop bug:

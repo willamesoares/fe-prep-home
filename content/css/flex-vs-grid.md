@@ -1,5 +1,5 @@
 ---
-title: "Flexbox vs Grid — when to use each?"
+title: "Flexbox vs Grid: when to use each?"
 tags: [css]
 difficulty: easy
 ---
@@ -14,10 +14,10 @@ When should you reach for Flexbox vs CSS Grid?
 - **Grid** is **two-dimensional**: you define rows and columns together, and items are placed into cells.
 
 ```css
-/* Flex — toolbar of items that should distribute along one axis */
+/* Flex: toolbar of items that should distribute along one axis */
 .toolbar { display: flex; gap: 0.5rem; align-items: center; }
 
-/* Grid — page layout with named rows and columns */
+/* Grid: page layout with named rows and columns */
 .page {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -32,7 +32,7 @@ When should you reach for Flexbox vs CSS Grid?
 Rules of thumb:
 
 - Use **Flex** for navigation bars, button rows, form layouts, anything where "lay these out in a line and let them wrap" is the model.
-- Use **Grid** when you need rows and columns to relate to each other — full-page layouts, card grids with consistent gutters, dashboard regions.
+- Use **Grid** when you need rows and columns to relate to each other: full-page layouts, card grids with consistent gutters, dashboard regions.
 - They compose. Grid for the page skeleton, Flex inside individual grid cells.
 
 Specific Grid features Flex can't do: `grid-template-areas` for named regions, `subgrid` so a nested grid aligns with its parent's tracks, `repeat(auto-fill, minmax(...))` for responsive card grids that wrap and reflow without media queries.

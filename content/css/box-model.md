@@ -14,8 +14,8 @@ Every element is a rectangular box with four areas, from inside out: **content**
 
 `box-sizing` controls what `width` and `height` actually measure:
 
-- **`content-box`** (the original CSS default) — `width` is the content area only. Padding and border are added *outside* that.
-- **`border-box`** — `width` is the total visible box including padding and border. Padding eats into the content area instead of pushing things wider.
+- **`content-box`** (the original CSS default): `width` is the content area only. Padding and border are added *outside* that.
+- **`border-box`**: `width` is the total visible box including padding and border. Padding eats into the content area instead of pushing things wider.
 
 ```css
 .a {
@@ -36,4 +36,4 @@ Every element is a rectangular box with four areas, from inside out: **content**
 *, *::before, *::after { box-sizing: border-box; }
 ```
 
-Margin sits outside the box and doesn't affect either calculation. Adjacent vertical margins also **collapse** — two stacked elements with `margin-bottom: 20px` and `margin-top: 30px` end up 30px apart, not 50px.
+Margin sits outside the box and doesn't affect either calculation. Adjacent vertical margins also **collapse**: two stacked elements with `margin-bottom: 20px` and `margin-top: 30px` end up 30px apart, not 50px.

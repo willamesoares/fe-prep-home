@@ -21,17 +21,17 @@ React's reconciler compares the old tree to the new tree position by position. A
 So:
 
 ```jsx
-// State preserved — same type at same position
+// State preserved: same type at same position
 {showAdmin ? <Profile role="admin" /> : <Profile role="user" />}
 
-// State destroyed — different types at same position
+// State destroyed: different types at same position
 {showAdmin ? <AdminProfile /> : <UserProfile />}
 
-// State destroyed — same type but different key
+// State destroyed: same type but different key
 <Profile key={userId} />
 ```
 
-The "remount on key change" pattern is the idiomatic way to **reset** a component's state — e.g. resetting a form when the editing target changes:
+The "remount on key change" pattern is the idiomatic way to **reset** a component's state, for example resetting a form when the editing target changes:
 
 ```jsx
 <EditForm key={editingItem.id} item={editingItem} />

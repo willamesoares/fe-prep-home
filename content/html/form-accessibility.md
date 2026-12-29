@@ -12,7 +12,7 @@ What does an accessible form input look like?
 
 The four things every input needs:
 
-1. **A real `<label>` associated by `for`/`id`.** This is non-negotiable — screen readers announce the label when the input is focused, and clicking the label focuses the input.
+1. **A real `<label>` associated by `for`/`id`.** This is non-negotiable: screen readers announce the label when the input is focused, and clicking the label focuses the input.
 
    ```html
    <label for="email">Email</label>
@@ -35,7 +35,7 @@ The four things every input needs:
 
 Other things that come up:
 
-- **Don't rely on `placeholder` as a label.** It disappears on focus, has poor contrast, and is invisible to many assistive technologies.
+- **Don't rely on `placeholder` as a label.** It disappears as soon as the user types, has poor contrast, and is invisible to many assistive technologies.
 - **Group related fields** with `<fieldset>` and `<legend>` (e.g. address blocks, radio groups).
 - **Submit buttons inside `<form>`** so Enter submits and screen readers find the action.
 - **Required fields:** mark with `required` (real validation) and visually (e.g. an asterisk in the label). Screen readers announce `required` automatically.

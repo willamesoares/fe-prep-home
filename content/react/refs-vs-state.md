@@ -10,7 +10,7 @@ What's the difference between `useState` and `useRef`, and when is `useRef` the 
 
 # Answer
 
-`useState` triggers a re-render when the value changes. `useRef` does not — `ref.current = x` mutates in place and React never notices.
+`useState` triggers a re-render when the value changes. `useRef` does not: `ref.current = x` mutates in place and React never notices.
 
 Use `useRef` when the value:
 

@@ -1,5 +1,5 @@
 ---
-title: "How does code splitting actually reduce bundle size?"
+title: "How does code splitting reduce bundle size?"
 tags: [performance, tooling]
 difficulty: medium
 ---
@@ -10,7 +10,7 @@ What does code splitting do, and what's the difference between route-based and c
 
 # Answer
 
-Code splitting turns one big JS bundle into many smaller chunks that load on demand. The total bytes shipped over the page's lifetime can be **larger** than a single bundle (chunk boundaries duplicate some code) — what improves is **time-to-interactive on initial load**.
+Code splitting turns one big JS bundle into many smaller chunks that load on demand. The total bytes shipped over the page's lifetime can be **larger** than a single bundle (chunk boundaries duplicate some code). What improves is **time-to-interactive on initial load**.
 
 Modern bundlers (Vite, Rollup, esbuild, Turbopack) create a new chunk wherever they see a **dynamic import**:
 
@@ -20,9 +20,9 @@ const Settings = lazy(() => import('./Settings'));
 
 That `import()` returns a Promise; the bundler emits `Settings.js` as a separate file that only downloads when the call runs.
 
-**Route-based splitting** — one chunk per route. The dashboard doesn't ship the settings code; visiting `/settings` triggers the download. Almost free with file-system routers (Next, Astro, Remix, SvelteKit) — they wrap your route files in `import()` automatically.
+**Route-based splitting** gives you one chunk per route. The dashboard doesn't ship the settings code; visiting `/settings` triggers the download. Almost free with file-system routers (Next, Astro, Remix, SvelteKit), which split your route files automatically.
 
-**Component-based splitting** — split inside a single page. Common targets:
+**Component-based splitting** splits inside a single page. Common targets:
 - Heavy editors (CodeMirror, Monaco, rich text)
 - Charting libraries
 - Modals that most users never open
@@ -36,7 +36,7 @@ return <Suspense fallback={<Skeleton />}>{showChart && <Chart />}</Suspense>;
 What kills splitting:
 
 - **Static imports of huge modules from many entrypoints.** If both routes import lodash statically, every chunk has its share. Use a shared `vendor` chunk or import-on-demand.
-- **Over-splitting.** Each chunk is a network round-trip. Splitting tiny components can make things slower on HTTP/1 — fewer, bigger chunks often win until you're shipping >50 KB at once.
+- **Over-splitting.** Each chunk is a network round-trip. Splitting tiny components can make things slower on HTTP/1, where fewer, bigger chunks often win until you're shipping >50 KB at once.
 - **Prefetching everything.** `<link rel="prefetch">` on every route undoes the gain on slow connections.
 
-The win is real but specific: smaller **initial** download, faster TTI, lazy-load expensive features behind user intent.
+What you get is a smaller **initial** download and a faster TTI, with expensive features loaded only when someone asks for them.

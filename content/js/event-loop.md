@@ -22,7 +22,7 @@ Output: **`1, 5, 3, 4, 2`**
 
 The event loop processes the call stack first. When the stack is empty, it drains the entire **microtask queue**, then runs **one macrotask**, then drains microtasks again, and so on.
 
-- `1` and `5` are synchronous — they run immediately on the stack.
+- `1` and `5` are synchronous, so they run immediately on the stack.
 - `setTimeout` schedules a macrotask.
 - `Promise.then` and `queueMicrotask` both schedule microtasks (FIFO).
 - After the synchronous code finishes, the loop drains microtasks → `3`, then `4`.
@@ -33,5 +33,5 @@ Microtask sources: Promise `.then`/`.catch`/`.finally`, `queueMicrotask`, `Mutat
 
 Why it matters in practice:
 
-- **Microtasks can starve rendering.** A `Promise.then` chain that schedules more `.then`s never yields to the browser — the page freezes. Use `setTimeout(0)` or `scheduler.yield()` to break long work into macrotasks.
+- **Microtasks can starve rendering.** A `Promise.then` chain that schedules more `.then`s never yields to the browser, so the page freezes. Use `setTimeout(0)` or `scheduler.yield()` to break long work into macrotasks.
 - **Render happens between macrotasks**, not between microtasks. So `await` doesn't give the browser a chance to paint.

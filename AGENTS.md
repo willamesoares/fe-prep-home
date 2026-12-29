@@ -77,7 +77,9 @@ There is no test suite yet.
    ```
 3. Body must contain `# Question` and `# Answer` H1 headings. The splitter in
    `src/lib/splitQA.ts` keys on `<h1>Answer</h1>` exactly.
-4. Run `npm run lint:content`.
+4. Write plainly: no em dashes, no "honest" asides or slogans. Check version-specific
+   claims against current docs.
+5. Run `npm run lint:content`.
 
 Allowed tags and difficulty values are defined in `src/lib/constants.ts`.
 
