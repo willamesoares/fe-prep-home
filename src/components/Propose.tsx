@@ -409,7 +409,7 @@ export default function Propose({ suggestedTags = TAGS }: Props) {
             onChange={(e) =>
               setDifficulty((e.target as HTMLSelectElement).value as typeof difficulty)
             }
-            style="padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elev); color: var(--fg)"
+            style="border: 1px solid var(--border); background-color: var(--bg-elev)"
           >
             {DIFFICULTIES.map((d) => (
               <option key={d} value={d}>

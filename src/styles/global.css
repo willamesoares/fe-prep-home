@@ -17,6 +17,7 @@
   --unreviewed-fg: #a8330a;
   --unreviewed-bg: #fff0e8;
   --code-bg: #f1f3f4;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23191c1f' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   --radius: 3px;
   --measure: 42rem;
   --font-sans: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -37,6 +38,7 @@
     --unreviewed-fg: #ffb08a;
     --unreviewed-bg: #3b1f12;
     --code-bg: #222629;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23e9ebec' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   }
 }
 
@@ -492,6 +494,15 @@ select {
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--fg);
+}
+/* Browsers ignore padding when placing the native arrow, so draw our own. */
+select {
+  appearance: none;
+  padding-right: 2.2rem;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.7rem auto;
 }
 .search-input {
   width: 100%;
