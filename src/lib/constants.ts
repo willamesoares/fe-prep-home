@@ -12,6 +12,8 @@ export const TAGS = [
   'algorithm',
   'a11y',
   'tooling',
+  'security',
+  'system-design',
 ] as const;
 
 export type Tag = (typeof TAGS)[number];
@@ -30,6 +32,8 @@ const TAG_LABELS: Record<Tag, string> = {
   algorithm: 'Algorithms',
   a11y: 'Accessibility',
   tooling: 'Tooling',
+  security: 'Security',
+  'system-design': 'System design',
 };
 
 export function tagLabel(tag: string): string {
